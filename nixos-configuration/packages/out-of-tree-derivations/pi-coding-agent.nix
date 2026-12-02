@@ -44,8 +44,7 @@ let
         fd
       ]
     } \
-      --set-default PI_SKIP_VERSION_CHECK 1 \
-      --set-default PI_TELEMETRY 0
+      --set-default PI_SKIP_VERSION_CHECK 1
   '';
 in
 
