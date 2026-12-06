@@ -78,6 +78,10 @@ assert pi-coding-agent.postFixup == upstreamPostFixup;
     wrapProgram $out/bin/pi \
         --prefix PATH : ${env_PATH} \
         --set JITI_CACHE false \
+        --set JITI_FS_CACHE false \
+        --set JITI_MODULE_CACHE false \
+        --set JITI_REBUILD_FS_CACHE false \
+        --set JITI_REQUIRE_FS_CACHE false \
         --set NODE_DISABLE_COMPILE_CACHE 1 \
         --set NVIM_LOG_FILE /dev/null \
         --set PI_CODING_AGENT_DIR '~/.config/pi/agent' \
