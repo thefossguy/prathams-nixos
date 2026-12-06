@@ -85,6 +85,7 @@ assert pi-coding-agent.postFixup == upstreamPostFixup;
         --set NODE_DISABLE_COMPILE_CACHE 1 \
         --set NVIM_LOG_FILE /dev/null \
         --run 'export PI_CODING_AGENT_DIR="''${HOME}/.config/pi/agent"' \
+        --run 'export TMPDIR="''${HOME}/.tmp/clanker-tmpdir"' \
         #EOF
   '';
 }))
