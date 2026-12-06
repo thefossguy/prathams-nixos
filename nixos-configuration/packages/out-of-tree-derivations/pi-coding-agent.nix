@@ -84,7 +84,7 @@ assert pi-coding-agent.postFixup == upstreamPostFixup;
         --set JITI_REQUIRE_FS_CACHE false \
         --set NODE_DISABLE_COMPILE_CACHE 1 \
         --set NVIM_LOG_FILE /dev/null \
-        --set PI_CODING_AGENT_DIR '~/.config/pi/agent' \
+        --run 'export PI_CODING_AGENT_DIR="''${HOME}/.config/pi/agent"' \
         #EOF
   '';
 }))
