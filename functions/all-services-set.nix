@@ -154,10 +154,7 @@ rec {
   # User services
   customHomeManagerUpgrade = mkServiceConfig {
     unitName = "custom-home-manager-upgrade";
-    onCalendar = systemdTime.Weekly {
-      weekday = "Mon";
-      hour = "05";
-    };
+    onCalendar = systemdTime.Daily { hour = "05"; };
   };
 
   dotfilesPull = mkServiceConfig {
