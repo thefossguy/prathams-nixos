@@ -26,6 +26,7 @@ lib.mkIf
     };
 
     environment.systemPackages = with pkgs; [
+      cosmic-config
     ];
 
     environment.cosmic.excludePackages = with pkgs; [
