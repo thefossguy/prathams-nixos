@@ -35,6 +35,9 @@ let
     gh
     glab
     tea
+
+    # self
+    "$out"
   ]);
 
   upstreamPostFixup = ''
