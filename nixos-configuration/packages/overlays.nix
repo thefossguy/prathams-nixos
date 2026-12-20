@@ -231,6 +231,8 @@ in
               #EOF
         '';
 
+      cosmic-config = final.callPackage ./out-of-tree-derivations/cosmic-config { };
+
       ubootRaspberryPiGeneric_64bit = final.buildUBoot {
         defconfig = "rpi_arm64_defconfig";
         extraMeta.platforms = [ "aarch64-linux" ];

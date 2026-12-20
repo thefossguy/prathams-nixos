@@ -1,0 +1,6 @@
+(
+    output: "all",
+    source: Path("/path/to/background"),
+    scaling_mode: Zoom,
+    sampling_method: Alphanumeric,
+)
