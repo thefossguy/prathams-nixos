@@ -414,7 +414,7 @@ in
       versionSet = lib.mkOption {
         description = "The CUDA version set to use.";
         type = lib.types.enum (builtins.attrNames cudaPackagesSet);
-        default = "stableLatest";
+        default = "trueLatest";
       };
       packageSetAttr = lib.mkOption {
         description = "The `cudaPackages` package-set to use from nixpkgs.";
