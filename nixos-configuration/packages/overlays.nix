@@ -147,7 +147,6 @@ in
 
     # Custom (new) packages go here.
     (final: prev: {
-      fetch-unsloth-quants = import ./out-of-tree-derivations/llm-weights/fetch-unsloth-quants.nix;
       fetchFromHuggingFace = final.callPackage ./out-of-tree-derivations/llm-weights/fetch-from-hugging-face.nix { };
       convertSafeTensorsToGGUF = final.stdenvNoCC.mkDerivation (finalAttrs: {
         name = "convert-safe-tensors-to-gguf";
