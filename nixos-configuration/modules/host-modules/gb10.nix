@@ -37,6 +37,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
   environment.systemPackages = with pkgs; [
     rdma-core
     sandboxed-pi-coding-agent
+    vllm
   ];
 
   networking.networkmanager.unmanaged = [
