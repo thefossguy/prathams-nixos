@@ -22,7 +22,6 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
     ];
   };
 
-
   # `nvidia-smi --query-gpu=compute_cap`
   nixpkgs.config = {
     cudaCapabilities = [ "12.1" ];
