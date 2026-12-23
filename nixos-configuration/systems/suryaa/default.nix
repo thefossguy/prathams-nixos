@@ -10,7 +10,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./../../modules/services/system-manager/inference-dsv4-flash-single-node.nix
   ];
 
   systemd.network.networks = {
