@@ -204,9 +204,6 @@ in
       fetched_DeepSeek-V4-Flash-0731-GGUF-UD-IQ3_XXS =
         final.callPackage ./out-of-tree-derivations/llm-weights/DeepSeek-V4-Flash-0731-GGUF-UD-IQ3_XXS.nix
           { };
-      fetched_DeepSeek-V4-Flash-0731-GGUF-UD-IQ1_M =
-        final.callPackage ./out-of-tree-derivations/llm-weights/DeepSeek-V4-Flash-0731-GGUF-UD-IQ1_M.nix
-          { };
 
       run_inference_qwen_3_6__27b =
         let
