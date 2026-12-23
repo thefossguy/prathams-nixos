@@ -9,6 +9,9 @@
 
 lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
   boot = {
+    # openmp message queue segments live in /dev/shm
+    devShmSize = "64G";
+
     kernelParams = [
       "console=tty0"
     ];
