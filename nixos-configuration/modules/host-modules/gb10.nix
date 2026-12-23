@@ -8,9 +8,17 @@
 }:
 
 lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
-  boot.kernelParams = [
-    "console=tty0"
-  ];
+  boot = {
+    kernelParams = [
+      "console=tty0"
+    ];
+
+    kernelModules = [
+      "mlx5_core"
+      "mlx5_ib"
+    ];
+  };
+
 
   # `nvidia-smi --query-gpu=compute_cap`
   nixpkgs.config = {
