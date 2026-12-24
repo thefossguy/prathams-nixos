@@ -8,7 +8,7 @@
 }:
 
 let
-  mkCX7 = import functions/mk-cx7-iface.nix;
+  mkCX7 = import ../../../functions/mk-cx7-iface.nix;
 in
 
 {
