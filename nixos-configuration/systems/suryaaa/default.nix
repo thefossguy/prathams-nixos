@@ -7,35 +7,39 @@
   ...
 }:
 
+let
+  mkCX7 = import functions/mk-cx7-iface.nix;
+in
+
 {
   imports = [
     ./hardware-configuration.nix
   ];
 
   systemd.network.networks = {
-    "11-enx30c599b9ea65" = {
-      matchConfig.Name = "enx30c599b9ea65";
-      matchConfig.MACAddress = "30:c5:99:b9:ea:65";
-      address = [ "192.168.4.2/24" ];
-      linkConfig.MTUBytes = "9000";
+    # enp1s0f0np0
+    "11-enx30c599b9ea65" = mkCX7 {
+      ifaceName = "enx30c599b9ea65";
+      ifaceMACAddress = "30:c5:99:b9:ea:65";
+      ifaceAddress = "192.168.5.3/24";
     };
-    "11-enx30c599b9ea69" = {
-      matchConfig.Name = "enx30c599b9ea69";
-      matchConfig.MACAddress = "30:c5:99:b9:ea:69";
-      address = [ "192.168.5.2/24" ];
-      linkConfig.MTUBytes = "9000";
+    # enP2p1s0f0np0
+    "11-enx30c599b9ea69" = mkCX7 {
+      ifaceName = "enx30c599b9ea69";
+      ifaceMACAddress = "30:c5:99:b9:ea:69";
+      ifaceAddress = "192.168.6.3/24";
     };
-    "11-enx30c599b9ea66" = {
-      matchConfig.Name = "enx30c599b9ea66";
-      matchConfig.MACAddress = "30:c5:99:b9:ea:66";
-      address = [ "192.168.0.2/24" ];
-      linkConfig.MTUBytes = "9000";
+    # enp1s0f1np1
+    "11-enx30c599b9ea66" = mkCX7 {
+      ifaceName = "enx30c599b9ea66";
+      ifaceMACAddress = "30:c5:99:b9:ea:66";
+      ifaceAddress = "192.168.3.3/24";
     };
-    "11-enx30c599b9ea6a" = {
-      matchConfig.Name = "enx30c599b9ea6a";
-      matchConfig.MACAddress = "30:c5:99:b9:ea:6a";
-      address = [ "192.168.1.2/24" ];
-      linkConfig.MTUBytes = "9000";
+    # enP2p1s0f1np1
+    "11-enx30c599b9ea6a" = mkCX7 {
+      ifaceName = "enx30c599b9ea6a";
+      ifaceMACAddress = "30:c5:99:b9:ea:6a";
+      ifaceAddress = "192.168.4.3/24";
     };
   };
 
