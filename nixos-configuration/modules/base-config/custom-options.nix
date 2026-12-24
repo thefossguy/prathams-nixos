@@ -436,6 +436,12 @@ in
         default = false;
       };
     };
+
+    connectX7Interfaces = lib.mkOption {
+      description = "Names of ConnectX-7 interfaces.";
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+    };
   };
 
   config.assertions = [
@@ -477,6 +483,12 @@ in
     {
       assertion = pkgs.stdenv.hostPlatform.isAarch64 && nixosSystemConfig.coreConfig.isNixOS;
       message = "The option `customOptions.socSupport.armSoc` can only be set on NixOS on AArch64.";
+    }
+  ]
+  ++ lib.optionals (config.customOptions.socSupport.armSoc == "gb10") [
+    {
+      assertion = config.customOptions.connectX7Interfaces != [ ];
+      message = "The option `customOptions.connectX7Interfaces` must be populated for Nvidia DGX Spark (GB10) machines.";
     }
   ]
 
