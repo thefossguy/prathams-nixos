@@ -100,7 +100,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           "localhost"
         ]
         ++ lib.lists.optionals inferenceConfig.isMasterNode [
-           # TODO: use a variable to store the value of LAN IP range
+          # TODO: use a variable to store the value of LAN IP range
           "10.0.0.1/24"
           "192.168.0.0/16"
         ];
