@@ -58,11 +58,6 @@ assert pi-coding-agent.postFixup == upstreamPostFixup;
         ${oldAttrs.postPatch or ""}
 
         substituteInPlace packages/coding-agent/src/modes/interactive/interactive-mode.ts \
-          --replace-fail "// Main interactive loop" "await this.handleOpenExternalEditor();
-
-                    // Main interactive loop"
-
-        substituteInPlace packages/coding-agent/src/modes/interactive/interactive-mode.ts \
           --replace-fail "this.settingsManager.setLastChangelogVersion(VERSION);" ""
 
         substituteInPlace packages/coding-agent/src/core/system-prompt.ts \
