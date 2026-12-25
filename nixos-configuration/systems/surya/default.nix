@@ -57,11 +57,15 @@ in
     "mac:30:c5:99:b9:f6:28"
   ];
 
-  networking.firewall.allowedTCPPorts = [ 8080 ];
-
   customOptions = {
     etcMachineID = "f0c320c83e6f45f1ba1df172c48058c7";
     persistence.enable = true;
     socSupport.armSoc = "gb10";
+    connectX7Interfaces = [
+      "enx30c599b9f623"
+      "enx30c599b9f627"
+      "enx30c599b9f624"
+      "enx30c599b9f628"
+    ];
   };
 }
