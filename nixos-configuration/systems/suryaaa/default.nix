@@ -61,5 +61,11 @@ in
     etcMachineID = "f96df5edf2eb40a78ca664a6bee83de2";
     persistence.enable = true;
     socSupport.armSoc = "gb10";
+    connectX7Interfaces = [
+      "enx30c599b9ea65"
+      "enx30c599b9ea69"
+      "enx30c599b9ea66"
+      "enx30c599b9ea6a"
+    ];
   };
 }
