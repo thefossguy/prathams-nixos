@@ -85,13 +85,13 @@ in
         pi-coding-agent = prev.pi-coding-agent;
       };
 
-      python3Packages = prev.python3Packages.override {
-        overrides = pyfinal: pyprev: {
-          vllm = pyprev.vllm.overridePythonAttrs (oldAttrs: {
+      python3Packages = prev.python3Packages.overrideScope (
+        finalPy: prevPy: {
+          vllm = finalPy.vllm.overrideAttrs (oldAttrs: {
             dependencies = builtins.filter (dep: dep.pname != "ray") (oldAttrs.dependencies or [ ]);
           });
-        };
-      };
+        }
+      );
     })
 
     # out of tree package definitions go here
