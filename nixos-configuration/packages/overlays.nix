@@ -87,8 +87,9 @@ in
 
       python3Packages = prev.python3Packages.overrideScope (
         finalPy: prevPy: {
-          vllm = finalPy.vllm.overrideAttrs (oldAttrs: {
-            dependencies = builtins.filter (dep: dep.pname != "ray") (oldAttrs.dependencies or [ ]);
+          vllm = prevPy.vllm.overridePythonAttrs (oldAttrs: {
+            dependencies = builtins.filter (dep: (dep.pname or dep.name or "") != "ray") oldAttrs.dependencies;
+            pythonRemoveDeps = (oldAttrs.pythonRemoveDeps or [ ]) ++ [ "ray" ];
           });
         }
       );
