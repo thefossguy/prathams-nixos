@@ -46,7 +46,7 @@ in
 
       # utilities specific to Nix
       nix-diff # a better `nvd`
-      nix-du
+      #nix-du
       nix-output-monitor
       nix-top
       nix-tree
