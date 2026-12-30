@@ -148,8 +148,8 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         ];
         TasksMax = 4096;
 
-        ExecStart =
-          builtins.concatStringsSep " " [
+        ExecStart = builtins.concatStringsSep " " (
+          [
             (lib.getExe pkgs.vllm)
             "serve"
             modelSet.modelWeights
@@ -204,7 +204,8 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
               ]
             else
               [ "--headless" ]
-          );
+          )
+        );
       }
       // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
         ExecStartPre = builtins.concatStringsSep " " [
