@@ -85,6 +85,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
 
         serviceConfig = {
           SyslogIdentifier = "%n";
+          TimeoutStartSec = "3600";
           Type = "exec";
 
           CacheDirectory = "vllm";
@@ -122,7 +123,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           ProtectKernelLogs = true;
           ProtectKernelModules = true;
           ProtectKernelTunables = true;
-          ProtectProc = "invisiable";
+          ProtectProc = "invisible";
           ProtectSystem = "strict";
           ReadWritePaths = [ "/dev/shm" ];
           Restart = "on-failure";
