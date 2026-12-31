@@ -85,7 +85,6 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
 
         serviceConfig = {
           SyslogIdentifier = "%n";
-          TimeoutStartSec = "3600";
           Type = "exec";
 
           CacheDirectory = "vllm";
