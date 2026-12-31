@@ -18,17 +18,35 @@ in
 
   systemd.network.networks = {
     # enp1s0f0np0
-    "11-enx30c599b9ea5c" = mkCX7 {
-      ifaceName = "enx30c599b9ea5c";
-      ifaceMACAddress = "30:c5:99:b9:ea:5c";
-      ifaceAddress = "192.168.4.1/24";
-    };
+    "11-enx30c599b9ea5c" =
+      (mkCX7 {
+        ifaceName = "enx30c599b9ea5c";
+        ifaceMACAddress = "30:c5:99:b9:ea:5c";
+        ifaceAddress = "192.168.4.1/24";
+      })
+      // {
+        routes = [
+          {
+            Destination = "192.168.2.0/24";
+            Gateway = "192.168.4.2";
+          }
+        ];
+      };
     # enP2p1s0f0np0
-    "11-enx30c599b9ea60" = mkCX7 {
-      ifaceName = "enx30c599b9ea60";
-      ifaceMACAddress = "30:c5:99:b9:ea:60";
-      ifaceAddress = "192.168.5.1/24";
-    };
+    "11-enx30c599b9ea60" =
+      (mkCX7 {
+        ifaceName = "enx30c599b9ea60";
+        ifaceMACAddress = "30:c5:99:b9:ea:60";
+        ifaceAddress = "192.168.5.1/24";
+      })
+      // {
+        routes = [
+          {
+            Destination = "192.168.3.0/24";
+            Gateway = "192.168.5.2";
+          }
+        ];
+      };
     # enp1s0f1np1
     "11-enx30c599b9ea5d" = mkCX7 {
       ifaceName = "enx30c599b9ea5d";
