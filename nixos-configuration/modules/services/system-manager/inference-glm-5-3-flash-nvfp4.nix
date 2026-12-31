@@ -15,7 +15,7 @@ let
     enp1s0f0np0IPs = {
       surya = "192.168.0.1";
       suryaa = "192.168.4.1";
-      suryaaa = "192.168.5.3";
+      suryaaa = "192.168.2.2";
     };
     isMasterNode = config.networking.hostName == "surya";
     masterPort = 29501;
