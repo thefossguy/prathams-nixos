@@ -21,25 +21,25 @@ in
     "11-enx30c599b9f623" = mkCX7 {
       ifaceName = "enx30c599b9f623";
       ifaceMACAddress = "30:c5:99:b9:f6:23";
-      ifaceAddress = "192.168.1.1/24";
+      ifaceAddress = "192.168.0.1/24";
     };
     # enP2p1s0f0np0
     "11-enx30c599b9f627" = mkCX7 {
       ifaceName = "enx30c599b9f627";
       ifaceMACAddress = "30:c5:99:b9:f6:27";
-      ifaceAddress = "192.168.2.1/24";
+      ifaceAddress = "192.168.1.1/24";
     };
     # enp1s0f1np1
     "11-enx30c599b9f624" = mkCX7 {
       ifaceName = "enx30c599b9f624";
       ifaceMACAddress = "30:c5:99:b9:f6:24";
-      ifaceAddress = "192.168.3.1/24";
+      ifaceAddress = "192.168.2.1/24";
     };
     # enP2p1s0f1np1
     "11-enx30c599b9f628" = mkCX7 {
       ifaceName = "enx30c599b9f628";
       ifaceMACAddress = "30:c5:99:b9:f6:28";
-      ifaceAddress = "192.168.4.1/24";
+      ifaceAddress = "192.168.3.1/24";
     };
   };
 
