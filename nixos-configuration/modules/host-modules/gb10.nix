@@ -17,9 +17,11 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         {
           "net.core.rmem_max" = 256 * 1024 * 1024;
           "net.core.wmem_max" = 256 * 1024 * 1024;
+          "net.ipv4.ip_forward" = 1;
         }
         (
           builtins.map (connectX7Interface: {
+            "net.ipv4.conf.${connectX7Interface}.arp_ignore" = 1;
             "net.ipv4.conf.${connectX7Interface}.rp_filter" = 2;
           }) config.customOptions.connectX7Interfaces
         );
