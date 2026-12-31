@@ -170,6 +170,8 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
               (builtins.toString inferenceConfig.masterPort)
               "--enable-expert-parallel"
               "--enable-ep-weight-filter"
+              "--limit-mm-per-prompt"
+              "'{\"image\": 0, \"video\": 0}'"
 
               # e.g. `glm-5.3-flash`
               "--served-model-name"
