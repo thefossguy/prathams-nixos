@@ -85,6 +85,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         };
 
         serviceConfig = {
+          TimeoutStartSec = "3900";
           SyslogIdentifier = "%n";
           Type = "exec";
 
@@ -170,6 +171,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
               (builtins.toString inferenceConfig.masterPort)
               "--enable-expert-parallel"
               "--enable-ep-weight-filter"
+              "--enforce-eager"
               "--limit-mm-per-prompt"
               "'{\"image\": 0, \"video\": 0}'"
 
@@ -212,18 +214,22 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           );
         }
         // lib.attrsets.optionalAttrs (!inferenceConfig.isMasterNode) {
-          ExecStartPre = builtins.concatStringsSep " " [
-            "${lib.getExe pkgs.bash}"
-            "-c"
-            "'for ((i=0; i<120; i++)); do (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null && exit 0; sleep 5; done; exit 1'"
-          ];
+          ExecStartPre = "${pkgs.writeShellScript "exec-start-pre.sh" ''
+            for ((i=0; i<120; i++)); do
+              (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null && exit 0
+              sleep 5
+            done
+            exit 1
+          ''}";
         }
         // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
-          ExecStartPost = builtins.concatStringsSep " " [
-            "${lib.getExe pkgs.bash}"
-            "-c"
-            "'until (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.vllmPort}) 2>/dev/null; do sleep 5; done'"
-          ];
+          ExecStartPost = "${pkgs.writeShellScript "exec-start-post.sh" ''
+            for i in $(seq 1 720); do
+              (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.vllmPort}) 2>/dev/null && exit 0
+              sleep 5
+            done
+            exit 1
+          ''}";
         };
       };
     }
