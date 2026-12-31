@@ -30,17 +30,35 @@ in
       ifaceAddress = "192.168.3.2/24";
     };
     # enp1s0f1np1
-    "11-enx30c599b9ea66" = mkCX7 {
-      ifaceName = "enx30c599b9ea66";
-      ifaceMACAddress = "30:c5:99:b9:ea:66";
-      ifaceAddress = "192.168.4.2/24";
-    };
+    "11-enx30c599b9ea66" =
+      (mkCX7 {
+        ifaceName = "enx30c599b9ea66";
+        ifaceMACAddress = "30:c5:99:b9:ea:66";
+        ifaceAddress = "192.168.4.2/24";
+      })
+      // {
+        routes = [
+          {
+            Destination = "192.168.0.0/24";
+            Gateway = "192.168.4.1";
+          }
+        ];
+      };
     # enP2p1s0f1np1
-    "11-enx30c599b9ea6a" = mkCX7 {
-      ifaceName = "enx30c599b9ea6a";
-      ifaceMACAddress = "30:c5:99:b9:ea:6a";
-      ifaceAddress = "192.168.5.2/24";
-    };
+    "11-enx30c599b9ea6a" =
+      (mkCX7 {
+        ifaceName = "enx30c599b9ea6a";
+        ifaceMACAddress = "30:c5:99:b9:ea:6a";
+        ifaceAddress = "192.168.5.2/24";
+      })
+      // {
+        routes = [
+          {
+            Destination = "192.168.1.0/24";
+            Gateway = "192.168.5.1";
+          }
+        ];
+      };
   };
 
   networking.networkmanager.unmanaged = [
