@@ -199,7 +199,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
               if inferenceConfig.isMasterNode then
                 [
                   "--host"
-                  nixosSystemConfig.coreConfig.ipv4Address
+                  "127.0.0.1"
                   "--port"
                   (builtins.toString inferenceConfig.apiPort)
                 ]
