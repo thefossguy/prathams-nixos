@@ -16,7 +16,7 @@
     LinkLocalAddressing = "no";
   };
   linkConfig = {
-    MTUBytes = "9000";
+    MTUBytes = "1500";
     RequiredForOnline = "no";
   };
 }
