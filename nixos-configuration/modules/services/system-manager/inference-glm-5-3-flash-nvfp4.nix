@@ -212,12 +212,12 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           ExecStartPre = builtins.concatStringsSep " " [
             "${lib.getExe pkgs.bash}"
             "-c"
-            "for ((i=0; i<120; i++)); do (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null && exit 0; sleep 5; done; exit 1"
+            "'for ((i=0; i<120; i++)); do (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null && exit 0; sleep 5; done; exit 1'"
           ];
           ExecStartPost = builtins.concatStringsSep " " [
             "${lib.getExe pkgs.bash}"
             "-c"
-            "until (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null; do sleep 5; done"
+            "'until (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null; do sleep 5; done'"
           ];
         };
       };
