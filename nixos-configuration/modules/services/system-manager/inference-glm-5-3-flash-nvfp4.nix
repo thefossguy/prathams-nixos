@@ -80,8 +80,12 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           NCCL_IB_MERGE_NICS = "0";
           # A cluster of GB10s without a switch has its own subnet
           NCCL_IB_SUBNET_AWARE_ROUTING = "1";
+          # NCCL magic
+          NCCL_IB_GID_INDEX = "3";
           # Use the same CX7 interface's name
           VLLM_HOST_IP = inferenceConfig.enp1s0f0np0IP;
+          NCCL_DEBUG = "TRACE"; # TODO: Debugging, remove later
+          NCCL_DEBUG_SYS = "INIT,NET"; # TODO: Debugging, remove later
         };
 
         serviceConfig = {
