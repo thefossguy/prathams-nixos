@@ -209,12 +209,14 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
             )
           );
         }
-        // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
+        // lib.attrsets.optionalAttrs (!inferenceConfig.isMasterNode) {
           ExecStartPre = builtins.concatStringsSep " " [
             "${lib.getExe pkgs.bash}"
             "-c"
             "'for ((i=0; i<120; i++)); do (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null && exit 0; sleep 5; done; exit 1'"
           ];
+        }
+        // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
           ExecStartPost = builtins.concatStringsSep " " [
             "${lib.getExe pkgs.bash}"
             "-c"
