@@ -12,6 +12,18 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
     # openmp message queue segments live in /dev/shm
     devShmSize = "64G";
 
+    kernel.sysctl =
+      builtins.foldl' (acc: set: acc // set)
+        {
+          "net.core.rmem_max" = 256 * 1024 * 1024;
+          "net.core.wmem_max" = 256 * 1024 * 1024;
+        }
+        (
+          builtins.map (connectX7Interface: {
+            "net.ipv4.conf.${connectX7Interface}.rp_filter" = 2;
+          }) config.customOptions.connectX7Interfaces
+        );
+
     kernelParams = [
       "console=tty0"
     ];
