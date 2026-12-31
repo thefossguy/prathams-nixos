@@ -265,7 +265,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         enable = true;
         description = "vLLM API socket for the inference of ${modelSet.servedModelName}, accepting ${nixosSystemConfig.coreConfig.primaryNetIface} only";
         wantedBy = [ "sockets.target" ];
-        listenStreams = [ "0.0.0.0:${builtins.toString inferenceConfig.port}" ];
+        listenStreams = [ "${nixosSystemConfig.coreConfig.ipv4Address}:${builtins.toString inferenceConfig.port}" ];
         socketConfig = {
           Accept = false;
           BindToDevice = nixosSystemConfig.coreConfig.primaryNetIface;
