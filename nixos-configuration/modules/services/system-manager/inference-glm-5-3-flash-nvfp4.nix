@@ -221,7 +221,9 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           ];
         };
       };
-      "${unitIdentifier}-api-proxy" = lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
+    }
+    // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
+      "${unitIdentifier}-api-proxy" = {
         enable = true;
         description = "Socket-activated proxy for the inference of ${modelSet.servedModelName}";
         requires = [
@@ -255,15 +257,17 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         };
       };
     };
-    sockets."${unitIdentifier}-api" = lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
-      enable = true;
-      description = "vLLM API socket for the inference of ${modelSet.servedModelName}, accepting ${nixosSystemConfig.coreConfig.primaryNetIface} only";
-      wantedBy = [ "sockets.target" ];
-      listenStreams = [ "0.0.0.0:${builtins.toString inferenceConfig.apiPort}" ];
-      socketConfig = {
-        Accept = false;
-        BindToDevice = nixosSystemConfig.coreConfig.primaryNetIface;
-        Service = "${unitIdentifier}-api-proxy.service";
+    sockets = lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
+      "${unitIdentifier}-api" = {
+        enable = true;
+        description = "vLLM API socket for the inference of ${modelSet.servedModelName}, accepting ${nixosSystemConfig.coreConfig.primaryNetIface} only";
+        wantedBy = [ "sockets.target" ];
+        listenStreams = [ "0.0.0.0:${builtins.toString inferenceConfig.apiPort}" ];
+        socketConfig = {
+          Accept = false;
+          BindToDevice = nixosSystemConfig.coreConfig.primaryNetIface;
+          Service = "${unitIdentifier}-api-proxy.service";
+        };
       };
     };
   };
