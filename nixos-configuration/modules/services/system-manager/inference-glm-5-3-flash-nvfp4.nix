@@ -14,7 +14,7 @@ let
     enp1s0f0np0IP = inferenceConfig.enp1s0f0np0IPs.${config.networking.hostName} or null;
     enp1s0f0np0IPs = {
       surya = "192.168.0.1";
-      suryaa = "192.168.1.2";
+      suryaa = "192.168.4.1";
       suryaaa = "192.168.5.3";
     };
     isMasterNode = config.networking.hostName == "surya";
