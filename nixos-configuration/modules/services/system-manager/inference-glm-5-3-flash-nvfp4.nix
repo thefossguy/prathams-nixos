@@ -10,7 +10,7 @@
 let
   unitIdentifier = "inference-glm-53";
   inferenceConfig = {
-    apiPort = 8080;
+    port = 8080;
     enp1s0f0np0IP = inferenceConfig.enp1s0f0np0IPs.${config.networking.hostName} or null;
     enp1s0f0np0IPs = {
       surya = "192.168.1.1";
@@ -29,6 +29,7 @@ let
       .${config.networking.hostName} or null;
     pipelineParallelSize = 3;
     tensorParallelSize = 1;
+    vllmPort = 8000;
   };
   modelSet = {
     blockSize = 32;
@@ -201,7 +202,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
                   "--host"
                   "127.0.0.1"
                   "--port"
-                  (builtins.toString inferenceConfig.apiPort)
+                  (builtins.toString inferenceConfig.vllmPort)
                 ]
               else
                 [ "--headless" ]
@@ -219,7 +220,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           ExecStartPost = builtins.concatStringsSep " " [
             "${lib.getExe pkgs.bash}"
             "-c"
-            "'until (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null; do sleep 5; done'"
+            "'until (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.vllmPort}) 2>/dev/null; do sleep 5; done'"
           ];
         };
       };
@@ -239,7 +240,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
 
         serviceConfig = {
           Type = "simple";
-          ExecStart = "${pkgs.systemd}/lib/systemd/systemd-socket-proxyd 127.0.0.1:${builtins.toString inferenceConfig.apiPort}";
+          ExecStart = "${pkgs.systemd}/lib/systemd/systemd-socket-proxyd 127.0.0.1:${builtins.toString inferenceConfig.vllmPort}";
 
           DynamicUser = true;
           NoNewPrivileges = true;
@@ -264,7 +265,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         enable = true;
         description = "vLLM API socket for the inference of ${modelSet.servedModelName}, accepting ${nixosSystemConfig.coreConfig.primaryNetIface} only";
         wantedBy = [ "sockets.target" ];
-        listenStreams = [ "0.0.0.0:${builtins.toString inferenceConfig.apiPort}" ];
+        listenStreams = [ "0.0.0.0:${builtins.toString inferenceConfig.port}" ];
         socketConfig = {
           Accept = false;
           BindToDevice = nixosSystemConfig.coreConfig.primaryNetIface;
@@ -276,6 +277,6 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
 
   networking.firewall = lib.mkIf inferenceConfig.isMasterNode {
     trustedInterfaces = config.customOptions.connectX7Interfaces;
-    interfaces."${nixosSystemConfig.coreConfig.primaryNetIface}".allowedTCPPorts = [ inferenceConfig.apiPort ];
+    interfaces."${nixosSystemConfig.coreConfig.primaryNetIface}".allowedTCPPorts = [ inferenceConfig.port ];
   };
 }
