@@ -44,225 +44,226 @@ in
 
 lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
   systemd = {
-    services."${unitIdentifier}" = {
-      description = "Inference service for ${modelSet.servedModelName}";
-      enable = true;
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network-online.target" ];
-      wants = [ "network-online.target" ];
+    services = {
+      "${unitIdentifier}" = {
+        description = "Inference service for ${modelSet.servedModelName}";
+        enable = true;
+        wantedBy = [ "multi-user.target" ];
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
 
-      environment = {
-        # Set it to empty to disable it
-        VLLM_MEDIA_CACHE = "";
-        # Disable the AoT compilation for the cache
-        VLLM_USE_AOT_COMPILE = "0";
-        VLLM_DISABLE_COMPILE_CACHE = "1";
-        # No telemetry
-        VLLM_NO_USAGE_STATS = "1";
-        HF_HUB_OFFLINE = "1";
-        # Paths
-        HOME = "/var/lib/vllm";
-        HF_HOME = "/var/cache/vllm/huggingface";
-        VLLM_CONFIG_ROOT = "/var/lib/vllm";
-        XDG_CACHE_HOME = "/var/cache/vllm";
-        VLLM_CACHE_ROOT = "/var/cache/vllm";
-        # Distributed inference
-        NCCL_SOCKET_IFNAME = builtins.concatStringsSep "," config.customOptions.connectX7Interfaces;
-        GLOO_SOCKET_IFNAME = builtins.concatStringsSep "," config.customOptions.connectX7Interfaces;
-        NCCL_IB_HCA = "rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1";
-        # Force NCCL to use InfiniBand
-        NCCL_IB_DISABLE = "0";
-        # A cluster of GB10s without a switch don't need a network plugin for NCCL
-        NCCL_NET_PLUGIN = "none";
-        # A cluster of GB10s without a switch has a different topology so disable this
-        NCCL_IB_MERGE_NICS = "0";
-        # A cluster of GB10s without a switch has its own subnet
-        NCCL_IB_SUBNET_AWARE_ROUTING = "1";
-        # Use the same CX7 interface's name
-        VLLM_HOST_IP = inferenceConfig.enp1s0f0np0IP;
-      };
+        environment = {
+          # Set it to empty to disable it
+          VLLM_MEDIA_CACHE = "";
+          # Disable the AoT compilation for the cache
+          VLLM_USE_AOT_COMPILE = "0";
+          VLLM_DISABLE_COMPILE_CACHE = "1";
+          # No telemetry
+          VLLM_NO_USAGE_STATS = "1";
+          HF_HUB_OFFLINE = "1";
+          # Paths
+          HOME = "/var/lib/vllm";
+          HF_HOME = "/var/cache/vllm/huggingface";
+          VLLM_CONFIG_ROOT = "/var/lib/vllm";
+          XDG_CACHE_HOME = "/var/cache/vllm";
+          VLLM_CACHE_ROOT = "/var/cache/vllm";
+          # Distributed inference
+          NCCL_SOCKET_IFNAME = builtins.concatStringsSep "," config.customOptions.connectX7Interfaces;
+          GLOO_SOCKET_IFNAME = builtins.concatStringsSep "," config.customOptions.connectX7Interfaces;
+          NCCL_IB_HCA = "rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1";
+          # Force NCCL to use InfiniBand
+          NCCL_IB_DISABLE = "0";
+          # A cluster of GB10s without a switch don't need a network plugin for NCCL
+          NCCL_NET_PLUGIN = "none";
+          # A cluster of GB10s without a switch has a different topology so disable this
+          NCCL_IB_MERGE_NICS = "0";
+          # A cluster of GB10s without a switch has its own subnet
+          NCCL_IB_SUBNET_AWARE_ROUTING = "1";
+          # Use the same CX7 interface's name
+          VLLM_HOST_IP = inferenceConfig.enp1s0f0np0IP;
+        };
 
-      serviceConfig = {
-        SyslogIdentifier = "%n";
-        Type = "exec";
+        serviceConfig = {
+          SyslogIdentifier = "%n";
+          Type = "exec";
 
-        CacheDirectory = "vllm";
-        DeviceAllow = [
-          "/dev/nvidiactl rw"
-          "/dev/nvidia-uvm rw"
-          "/dev/nvidia-uvm-tools rw"
-          "/dev/nvidia0 rw"
-        ];
-        DevicePolicy = "closed";
-        DynamicUser = true;
-        ExecPaths = [ "/nix/store" ];
-        IPAddressAllow = [
-          "localhost"
-        ]
-        ++ lib.lists.optionals inferenceConfig.isMasterNode [
-          # TODO: use a variable to store the value of LAN IP range
-          "10.0.0.1/24"
-          "192.168.0.0/16"
-        ];
-        IPAddressDeny = "any";
-        LimitCORE = 0;
-        LimitMEMLOCK = "infinity";
-        LockPersonality = true;
-        MemoryMax = "112G";
-        NoExecPaths = [ "/" ];
-        NoNewPrivileges = true;
-        PrivateDevices = false;
-        PrivateIPC = true;
-        PrivateNetwork = false;
-        PrivateTmp = true;
-        ProtectControlGroups = true;
-        ProtectHome = "tmpfs";
-        ProtectHostname = true;
-        ProtectKernelLogs = true;
-        ProtectKernelModules = true;
-        ProtectKernelTunables = true;
-        ProtectProc = "invisiable";
-        ProtectSystem = "strict";
-        ReadWritePaths = [ "/dev/shm" ];
-        Restart = "on-failure";
-        RestartSec = "10";
-        RestrictAddressFamilies = [
-          "AF_INET"
-          "AF_INET6"
-          "AF_NETLINK"
-          "AF_UNIX"
-        ];
-        RestrictNamespaces = true;
-        RestrictNetworkInterfaces = [ "lo" ] ++ config.customOptions.connectX7Interfaces;
-        RestrictRealtime = true;
-        RestrictSUIDSGID = true;
-        RuntimeDirectory = "vllm";
-        StateDirectory = "vllm";
-        SupplementaryGroups = [ "video" ];
-        SystemCallArchitectures = "native";
-        SystemCallErrorNumber = "EPERM";
-        SystemCallFilter = [
-          "@system-service"
-          "~@privileged"
-          "~io_uring_setup"
-        ];
-        TasksMax = 4096;
-
-        ExecStart = builtins.concatStringsSep " " (
-          [
-            (lib.getExe pkgs.vllm)
-            "serve"
-            modelSet.modelWeights
-
-            "--distributed-executor-backend"
-            "mp"
-            "--gpu-memory-utilization"
-            "0.90"
-            "--enable-chunked-prefill"
-            "--enable-prefix-caching"
-            "--async-scheduling"
-            "--enable-auto-tool-choice"
-            "--master-addr"
-            inferenceConfig.enp1s0f0np0IPs.surya
-            "--master-port"
-            (builtins.toString inferenceConfig.masterPort)
-            "--enable-expert-parallel"
-            "--enable-ep-weight-filter"
-
-            # e.g. `glm-5.3-flash`
-            "--served-model-name"
-            modelSet.servedModelName
-            # `jq '.text_config.max_position_embeddings' config.json`
-            "--max-model-len"
-            (builtins.toString modelSet.maxModelLen)
-            "--max-num-seqs"
-            (builtins.toString modelSet.maxNumSeqs)
-            # Splits KV cache into blocks of X size
-            "--block-size"
-            (builtins.toString modelSet.blockSize)
-            "--tool-call-parser"
-            modelSet.toolCallParser
-            "--reasoning-parser"
-            modelSet.reasoningParser
-            "--nnodes"
-            (builtins.toString inferenceConfig.nNodes)
-            "--node-rank"
-            (builtins.toString inferenceConfig.nodeRank)
-            "--tensor-parallel-size"
-            (builtins.toString inferenceConfig.tensorParallelSize)
-            "--pipeline-parallel-size"
-            (builtins.toString inferenceConfig.pipelineParallelSize)
+          CacheDirectory = "vllm";
+          DeviceAllow = [
+            "/dev/nvidiactl rw"
+            "/dev/nvidia-uvm rw"
+            "/dev/nvidia-uvm-tools rw"
+            "/dev/nvidia0 rw"
+          ];
+          DevicePolicy = "closed";
+          DynamicUser = true;
+          ExecPaths = [ "/nix/store" ];
+          IPAddressAllow = [
+            "localhost"
           ]
-          ++ modelSet.speculativeConfig
-          ++ (
-            if inferenceConfig.isMasterNode then
-              [
-                "--host"
-                nixosSystemConfig.coreConfig.ipv4Address
-                "--port"
-                (builtins.toString inferenceConfig.apiPort)
-              ]
-            else
-              [ "--headless" ]
-          )
-        );
-      }
-      // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
-        ExecStartPre = builtins.concatStringsSep " " [
-          "${lib.getExe pkgs.bash}"
-          "-c"
-          "for ((i=0; i<120; i++)); do (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null && exit 0; sleep 5; done; exit 1"
+          ++ lib.lists.optionals inferenceConfig.isMasterNode [
+            # TODO: use a variable to store the value of LAN IP range
+            "10.0.0.1/24"
+            "192.168.0.0/16"
+          ];
+          IPAddressDeny = "any";
+          LimitCORE = 0;
+          LimitMEMLOCK = "infinity";
+          LockPersonality = true;
+          MemoryMax = "112G";
+          NoExecPaths = [ "/" ];
+          NoNewPrivileges = true;
+          PrivateDevices = false;
+          PrivateIPC = true;
+          PrivateNetwork = false;
+          PrivateTmp = true;
+          ProtectControlGroups = true;
+          ProtectHome = "tmpfs";
+          ProtectHostname = true;
+          ProtectKernelLogs = true;
+          ProtectKernelModules = true;
+          ProtectKernelTunables = true;
+          ProtectProc = "invisiable";
+          ProtectSystem = "strict";
+          ReadWritePaths = [ "/dev/shm" ];
+          Restart = "on-failure";
+          RestartSec = "10";
+          RestrictAddressFamilies = [
+            "AF_INET"
+            "AF_INET6"
+            "AF_NETLINK"
+            "AF_UNIX"
+          ];
+          RestrictNamespaces = true;
+          RestrictNetworkInterfaces = [ "lo" ] ++ config.customOptions.connectX7Interfaces;
+          RestrictRealtime = true;
+          RestrictSUIDSGID = true;
+          RuntimeDirectory = "vllm";
+          StateDirectory = "vllm";
+          SupplementaryGroups = [ "video" ];
+          SystemCallArchitectures = "native";
+          SystemCallErrorNumber = "EPERM";
+          SystemCallFilter = [
+            "@system-service"
+            "~@privileged"
+            "~io_uring_setup"
+          ];
+          TasksMax = 4096;
+
+          ExecStart = builtins.concatStringsSep " " (
+            [
+              (lib.getExe pkgs.vllm)
+              "serve"
+              modelSet.modelWeights
+
+              "--distributed-executor-backend"
+              "mp"
+              "--gpu-memory-utilization"
+              "0.90"
+              "--enable-chunked-prefill"
+              "--enable-prefix-caching"
+              "--async-scheduling"
+              "--enable-auto-tool-choice"
+              "--master-addr"
+              inferenceConfig.enp1s0f0np0IPs.surya
+              "--master-port"
+              (builtins.toString inferenceConfig.masterPort)
+              "--enable-expert-parallel"
+              "--enable-ep-weight-filter"
+
+              # e.g. `glm-5.3-flash`
+              "--served-model-name"
+              modelSet.servedModelName
+              # `jq '.text_config.max_position_embeddings' config.json`
+              "--max-model-len"
+              (builtins.toString modelSet.maxModelLen)
+              "--max-num-seqs"
+              (builtins.toString modelSet.maxNumSeqs)
+              # Splits KV cache into blocks of X size
+              "--block-size"
+              (builtins.toString modelSet.blockSize)
+              "--tool-call-parser"
+              modelSet.toolCallParser
+              "--reasoning-parser"
+              modelSet.reasoningParser
+              "--nnodes"
+              (builtins.toString inferenceConfig.nNodes)
+              "--node-rank"
+              (builtins.toString inferenceConfig.nodeRank)
+              "--tensor-parallel-size"
+              (builtins.toString inferenceConfig.tensorParallelSize)
+              "--pipeline-parallel-size"
+              (builtins.toString inferenceConfig.pipelineParallelSize)
+            ]
+            ++ modelSet.speculativeConfig
+            ++ (
+              if inferenceConfig.isMasterNode then
+                [
+                  "--host"
+                  nixosSystemConfig.coreConfig.ipv4Address
+                  "--port"
+                  (builtins.toString inferenceConfig.apiPort)
+                ]
+              else
+                [ "--headless" ]
+            )
+          );
+        }
+        // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
+          ExecStartPre = builtins.concatStringsSep " " [
+            "${lib.getExe pkgs.bash}"
+            "-c"
+            "for ((i=0; i<120; i++)); do (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null && exit 0; sleep 5; done; exit 1"
+          ];
+          ExecStartPost = builtins.concatStringsSep " " [
+            "${lib.getExe pkgs.bash}"
+            "-c"
+            "until (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null; do sleep 5; done"
+          ];
+        };
+      };
+      "${unitIdentifier}-api-proxy" = lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
+        enable = true;
+        description = "Socket-activated proxy for the inference of ${modelSet.servedModelName}";
+        requires = [
+          "${unitIdentifier}-api.socket"
+          "${unitIdentifier}.service"
         ];
-        ExecStartPost = builtins.concatStringsSep " " [
-          "${lib.getExe pkgs.bash}"
-          "-c"
-          "until (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.masterPort}) 2>/dev/null; do sleep 5; done"
+        after = [
+          "${unitIdentifier}-api.socket"
+          "${unitIdentifier}.service"
         ];
+
+        serviceConfig = {
+          Type = "simple";
+          ExecStart = "${pkgs.systemd}/lib/systemd/systemd-socket-proxyd 127.0.0.1:${builtins.toString inferenceConfig.apiPort}";
+
+          DynamicUser = true;
+          NoNewPrivileges = true;
+          PrivateTmp = true;
+          ProtectHome = true;
+          ProtectSystem = "strict";
+          Restart = "on-failure";
+          RestartSec = 5;
+          RestrictAddressFamilies = [
+            "AF_INET"
+            "AF_UNIX"
+          ];
+          RestrictNetworkInterfaces = [
+            "lo"
+            nixosSystemConfig.coreConfig.primaryNetIface
+          ];
+        };
       };
     };
-  }
-  // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
-    services."${unitIdentifier}-api-proxy" = {
-      description = "Socket-activated proxy for the inference of ${modelSet.servedModelName}";
-      requires = [
-        "${unitIdentifier}-api.socket"
-        "${unitIdentifier}.service"
-      ];
-      after = [
-        "${unitIdentifier}-api.socket"
-        "${unitIdentifier}.service"
-      ];
-
-      serviceConfig = {
-        Type = "simple";
-        ExecStart = "${pkgs.systemd}/lib/systemd/systemd-socket-proxyd 127.0.0.1:${builtins.toString inferenceConfig.apiPort}";
-
-        DynamicUser = true;
-        NoNewPrivileges = true;
-        PrivateTmp = true;
-        ProtectHome = true;
-        ProtectSystem = "strict";
-        Restart = "on-failure";
-        RestartSec = 5;
-        RestrictAddressFamilies = [
-          "AF_INET"
-          "AF_UNIX"
-        ];
-        RestrictNetworkInterfaces = [
-          "lo"
-          nixosSystemConfig.coreConfig.primaryNetIface
-        ];
-      };
-    };
-
-    sockets."${unitIdentifier}-api" = {
+    sockets."${unitIdentifier}-api" = lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
+      enable = true;
       description = "vLLM API socket for the inference of ${modelSet.servedModelName}, accepting ${nixosSystemConfig.coreConfig.primaryNetIface} only";
       wantedBy = [ "sockets.target" ];
       listenStreams = [ "0.0.0.0:${builtins.toString inferenceConfig.apiPort}" ];
       socketConfig = {
         Accept = false;
         BindToDevice = nixosSystemConfig.coreConfig.primaryNetIface;
-        Service = "${unitIdentifier}-api-proxy";
+        Service = "${unitIdentifier}-api-proxy.service";
       };
     };
   };
