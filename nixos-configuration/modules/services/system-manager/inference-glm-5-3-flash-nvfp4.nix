@@ -17,6 +17,12 @@ let
       suryaa = "192.168.4.1";
       suryaaa = "192.168.2.2";
     };
+    glooSocketIfname = inferenceConfig.glooSocketIfnames.${config.networking.hostName} or null;
+    glooSocketIfnames = {
+      surya = "enx30c599b9f623";
+      suryaa = "enx30c599b9ea5d";
+      suryaaa = "enx30c599b9ea66";
+    };
     isMasterNode = config.networking.hostName == "surya";
     masterPort = 29501;
     nNodes = 3;
@@ -70,7 +76,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           VLLM_CACHE_ROOT = "/var/cache/vllm";
           # Distributed inference
           NCCL_SOCKET_IFNAME = builtins.concatStringsSep "," config.customOptions.connectX7Interfaces;
-          GLOO_SOCKET_IFNAME = builtins.concatStringsSep "," config.customOptions.connectX7Interfaces;
+          GLOO_SOCKET_IFNAME = inferenceConfig.glooSocketIfname;
           NCCL_IB_HCA = "rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1";
           # Force NCCL to use InfiniBand
           NCCL_IB_DISABLE = "0";
