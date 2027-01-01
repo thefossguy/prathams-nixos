@@ -79,7 +79,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           GLOO_SOCKET_IFNAME = inferenceConfig.glooSocketIfname;
           NCCL_IB_HCA = "rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1";
           # Force NCCL to use InfiniBand
-          NCCL_IB_DISABLE = "0";
+          #NCCL_IB_DISABLE = "0";
           # A cluster of GB10s without a switch don't need a network plugin for NCCL
           NCCL_NET_PLUGIN = "none";
           # A cluster of GB10s without a switch has a different topology so disable this
@@ -92,6 +92,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           VLLM_HOST_IP = inferenceConfig.enp1s0f0np0IP;
           NCCL_DEBUG = "TRACE"; # TODO: Debugging, remove later
           NCCL_DEBUG_SYS = "INIT,NET"; # TODO: Debugging, remove later
+          NCCL_IB_DISABLE = "1"; # TODO: Debugging, (set it back to 0) remove later
         };
 
         serviceConfig = {
