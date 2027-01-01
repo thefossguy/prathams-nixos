@@ -219,7 +219,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         // lib.attrsets.optionalAttrs (!inferenceConfig.isMasterNode) {
           ExecStartPre = "${pkgs.writeShellScript "exec-start-pre.sh" ''
             while true; do
-                (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) && exit 0
+                (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) && (echo 'connected'; exit 0)
                 sleep 1
             done
             exit 1
@@ -228,7 +228,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
           ExecStartPost = "${pkgs.writeShellScript "exec-start-post.sh" ''
             while true; do
-                (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.vllmPort}) && exit 0
+                (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.vllmPort}) && (echo 'connected'; exit 0)
                 sleep 1
             done
             exit 1
