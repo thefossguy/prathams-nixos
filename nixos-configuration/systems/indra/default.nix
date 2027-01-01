@@ -15,6 +15,7 @@
     extraModprobeConfig = "options kvm_intel nested=1";
     kernelModules = [
       "ch341"
+      "hid_magicmouse"
       "rfcomm"
       "snd_hrtimer"
       "snd_seq_dummy"
