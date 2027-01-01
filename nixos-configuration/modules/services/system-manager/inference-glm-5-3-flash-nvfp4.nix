@@ -216,15 +216,6 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
             )
           );
         }
-        // lib.attrsets.optionalAttrs (!inferenceConfig.isMasterNode) {
-          ExecStartPre = "${pkgs.writeShellScript "exec-start-pre.sh" ''
-            while true; do
-                (echo >/dev/tcp/${inferenceConfig.enp1s0f0np0IPs.surya}/${builtins.toString inferenceConfig.masterPort}) && (echo 'connected'; exit 0)
-                sleep 1
-            done
-            exit 1
-          ''}";
-        }
         // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
           ExecStartPost = "${pkgs.writeShellScript "exec-start-post.sh" ''
             while true; do
