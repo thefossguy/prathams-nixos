@@ -285,8 +285,10 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
     };
   };
 
-  networking.firewall = lib.mkIf inferenceConfig.isMasterNode {
+  networking.firewall = {
     trustedInterfaces = config.customOptions.connectX7Interfaces;
-    interfaces."${nixosSystemConfig.coreConfig.primaryNetIface}".allowedTCPPorts = [ inferenceConfig.port ];
+    interfaces."${nixosSystemConfig.coreConfig.primaryNetIface}".allowedTCPPorts =
+      lib.lists.optionals inferenceConfig.isMasterNode
+        [ inferenceConfig.port ];
   };
 }
