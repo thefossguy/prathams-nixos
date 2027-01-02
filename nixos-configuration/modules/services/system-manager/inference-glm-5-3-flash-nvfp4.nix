@@ -156,7 +156,10 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           RestrictRealtime = true;
           RestrictSUIDSGID = true;
           RuntimeDirectory = "vllm";
-          StateDirectory = "vllm";
+          StateDirectory = [
+            "vllm"
+            "vllm/.triton"
+          ];
           SupplementaryGroups = [ "video" ];
           SystemCallArchitectures = "native";
           SystemCallErrorNumber = "EPERM";
