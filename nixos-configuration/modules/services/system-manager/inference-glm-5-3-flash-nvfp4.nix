@@ -274,6 +274,8 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
       "${unitIdentifier}-api" = {
         enable = true;
         description = "vLLM API socket for the inference of ${modelSet.servedModelName}, accepting ${nixosSystemConfig.coreConfig.primaryNetIface} only";
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
         wantedBy = [ "sockets.target" ];
         listenStreams = [ "${nixosSystemConfig.coreConfig.ipv4Address}:${builtins.toString inferenceConfig.port}" ];
         socketConfig = {
