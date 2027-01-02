@@ -111,11 +111,11 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           ExecPaths = [ "/nix/store" ];
           IPAddressAllow = [
             "localhost"
+            "192.168.0.0/16"
           ]
           ++ lib.lists.optionals inferenceConfig.isMasterNode [
             # TODO: use a variable to store the value of LAN IP range
             "10.0.0.1/24"
-            "192.168.0.0/16"
           ];
           IPAddressDeny = "any";
           LimitCORE = 0;
