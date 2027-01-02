@@ -62,9 +62,8 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         environment = {
           # Set it to empty to disable it
           VLLM_MEDIA_CACHE = "";
-          # Disable the AoT compilation for the cache
-          VLLM_USE_AOT_COMPILE = "0";
-          VLLM_DISABLE_COMPILE_CACHE = "1";
+          # Persist the artifacts as the result of AoT compilation
+          VLLM_USE_AOT_COMPILE = "1";
           TRITON_CACHE_DIR = "${config.systemd.services."${unitIdentifier}".environment.HOME}/.triton";
           # No telemetry
           VLLM_NO_USAGE_STATS = "1";
@@ -111,6 +110,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           DynamicUser = true;
           ExecPaths = [
             "/nix/store"
+            config.systemd.services."${unitIdentifier}".environment.HOME
             config.systemd.services."${unitIdentifier}".environment.TRITON_CACHE_DIR
           ];
           IPAddressAllow = [
@@ -185,7 +185,6 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
               (builtins.toString inferenceConfig.masterPort)
               "--enable-expert-parallel"
               "--enable-ep-weight-filter"
-              "--enforce-eager"
               "--limit-mm-per-prompt"
               "'{\"image\": 0, \"video\": 0}'"
 
@@ -228,7 +227,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           );
         }
         // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
-          TimeoutStartSec = 1800;
+          TimeoutStartSec = 3600;
           ExecStartPost = "${pkgs.writeShellScript "exec-start-post.sh" ''
             while true; do
                 (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.vllmPort}) 2>/dev/null && (echo 'connected'; exit 0)
