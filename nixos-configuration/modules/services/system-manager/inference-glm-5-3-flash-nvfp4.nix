@@ -121,7 +121,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           ]
           ++ lib.lists.optionals inferenceConfig.isMasterNode [
             # TODO: use a variable to store the value of LAN IP range
-            "10.0.0.1/24"
+            "10.0.0.0/24"
           ];
           IPAddressDeny = "any";
           LimitCORE = 0;
