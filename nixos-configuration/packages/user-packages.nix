@@ -186,7 +186,7 @@ let
       hyperfine
       iperf # this is `iperf3`
       iperf2 # this is what is usually `iperf` on other distros
-      mediainfo
+      #mediainfo
       nload
       parallel
       picocom
