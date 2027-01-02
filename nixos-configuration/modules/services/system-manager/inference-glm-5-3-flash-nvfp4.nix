@@ -65,6 +65,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           # Disable the AoT compilation for the cache
           VLLM_USE_AOT_COMPILE = "0";
           VLLM_DISABLE_COMPILE_CACHE = "1";
+          TRITON_CACHE_DIR = "${config.systemd.services."${unitIdentifier}".environment.HOME}/.triton";
           # No telemetry
           VLLM_NO_USAGE_STATS = "1";
           HF_HUB_OFFLINE = "1";
@@ -108,7 +109,10 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           ];
           DevicePolicy = "closed";
           DynamicUser = true;
-          ExecPaths = [ "/nix/store" ];
+          ExecPaths = [
+            "/nix/store"
+            config.systemd.services."${unitIdentifier}".environment.TRITON_CACHE_DIR
+          ];
           IPAddressAllow = [
             "localhost"
             "192.168.0.0/16"
