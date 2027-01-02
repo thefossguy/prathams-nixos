@@ -290,6 +290,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
         socketConfig = {
           Accept = false;
           BindToDevice = nixosSystemConfig.coreConfig.primaryNetIface;
+          FreeBind = true;
           Service = "${unitIdentifier}-api-proxy.service";
         };
       };
