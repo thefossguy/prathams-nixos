@@ -174,7 +174,7 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
               "--distributed-executor-backend"
               "mp"
               "--gpu-memory-utilization"
-              "0.90"
+              "0.873"
               "--enable-chunked-prefill"
               "--enable-prefix-caching"
               "--async-scheduling"
