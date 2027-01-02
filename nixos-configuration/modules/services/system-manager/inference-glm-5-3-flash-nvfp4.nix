@@ -65,6 +65,8 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           # Persist the artifacts as the result of AoT compilation
           VLLM_USE_AOT_COMPILE = "1";
           TRITON_CACHE_DIR = "${config.systemd.services."${unitIdentifier}".environment.HOME}/.triton";
+          # Timeouts
+          VLLM_ENGINE_READY_TIMEOUT_S = "3600";
           # No telemetry
           VLLM_NO_USAGE_STATS = "1";
           HF_HUB_OFFLINE = "1";
