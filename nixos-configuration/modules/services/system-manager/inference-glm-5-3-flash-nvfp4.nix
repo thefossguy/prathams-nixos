@@ -224,9 +224,10 @@ lib.mkIf (config.customOptions.socSupport.armSoc == "gb10") {
           );
         }
         // lib.attrsets.optionalAttrs inferenceConfig.isMasterNode {
+          TimeoutStartSec = 1800;
           ExecStartPost = "${pkgs.writeShellScript "exec-start-post.sh" ''
             while true; do
-                (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.vllmPort}) && (echo 'connected'; exit 0)
+                (echo >/dev/tcp/127.0.0.1/${builtins.toString inferenceConfig.vllmPort}) 2>/dev/null && (echo 'connected'; exit 0)
                 sleep 1
             done
             exit 1
