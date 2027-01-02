@@ -38,7 +38,7 @@ let
     vllmPort = 8000;
   };
   modelSet = {
-    blockSize = 32;
+    blockSize = 64;
     maxModelLen = 1048576;
     maxNumSeqs = 9;
     modelWeights = pkgs.fetched_GLM-5-3-Flash-NVFP4;
